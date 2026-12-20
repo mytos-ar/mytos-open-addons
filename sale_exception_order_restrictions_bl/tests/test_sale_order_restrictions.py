@@ -219,8 +219,8 @@ class TestSaleOrderRestrictions(TransactionCase):
         self.assertEqual(order.state, "sale")
 
     def _mass_cancel(self, order):
-        """ "Cancel" from the list: the native wizard, which cancels without the
-        lock check of the order's button."""
+        """ "Cancel" from the list: the native wizard, which, like the order's
+        button, asks to unlock a confirmed order first."""
         return (
             self.env["sale.mass.cancel.orders"]
             .create({"sale_order_ids": [Command.set(order.ids)]})
@@ -229,15 +229,16 @@ class TestSaleOrderRestrictions(TransactionCase):
 
     def test_delivered_order_is_not_cancelled_until_returned(self):
         """With something delivered (by hand, in a base without Inventory), the
-        order is not cancelled, neither from the order nor from the list: it is
-        undone with the return; with nothing delivered, it is cancelled. The
-        quantities invoiced, in test_order_cancel."""
+        order is not cancelled, neither from the order nor from the list, once a
+        Sales administrator unlocks it: it is undone with the return; with nothing
+        delivered, it is cancelled. The quantities invoiced, in test_order_cancel."""
         order = self._order(carrier=self.zone)
         self._confirm(order, self.salesman)
         line = order.order_line.filtered(lambda line: line.product_id == self.product)
         line.sudo().qty_delivered = 1
         with self.assertRaisesRegex(UserError, "delivered or invoiced"):
             order.sudo()._action_cancel()
+        order.sudo().action_unlock()
         with self.assertRaisesRegex(UserError, "delivered or invoiced"):
             self._mass_cancel(order)
         line.sudo().qty_delivered = 0

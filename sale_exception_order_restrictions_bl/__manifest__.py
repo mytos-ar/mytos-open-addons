@@ -3,7 +3,7 @@
 {
     "name": "Sale Exception Order Restrictions",
     "summary": "Sales order restrictions as sale exception rules",
-    "version": "20.0.1.5.1",
+    "version": "20.0.1.5.2",
     "category": "Sales/Sales",
     "author": "MYTOS",
     "website": "https://github.com/baselogica-ar/baselogica-open-addons",

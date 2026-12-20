@@ -292,10 +292,11 @@ class SaleOrder(models.Model):
         invoice as they are, so the cancelled order would contradict them. It is
         undone with the return and the credit note, and then it is cancelled; a
         draft invoice does not count, because Odoo cancels it with the order. It
-        lives here and not on the button: "Cancel" from the list (the native wizard)
-        calls this method directly, without the lock of confirmed orders. The
-        precision of the quantities, not the unit of each line: the line of a down
-        payment has none."""
+        lives here and not on the button, so every way of cancelling reaches it: the
+        order's button and "Cancel" from the list come here after the lock of
+        confirmed orders, so it also stops an order a Sales administrator unlocked.
+        The precision of the quantities, not the unit of each line: the line of a
+        down payment has none."""
         digits = self.env["decimal.precision"].precision_get("Product Unit")
         moved = self.filtered(
             lambda order: any(

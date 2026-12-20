@@ -10,7 +10,7 @@ from odoo.addons.sale.tests.common import TestSaleCommon
 @tagged("post_install", "-at_install")
 class TestOrderCancel(TestSaleCommon):
     """An order with quantities invoiced is not cancelled, neither from the order nor
-    from "Cancel" of the list, which skips the lock of confirmed orders: Odoo would
+    from "Cancel" of the list, also once a Sales administrator unlocks it: Odoo would
     leave the invoice valid and the order cancelled. It is undone with the credit
     note, and then it is cancelled. A draft invoice does not stop it: Odoo cancels it
     with the order. The quantities delivered, in test_sale_order_restrictions."""
@@ -43,8 +43,8 @@ class TestOrderCancel(TestSaleCommon):
         return order
 
     def _mass_cancel(self, order):
-        """ "Cancel" from the list: the native wizard, which cancels without the
-        lock check of the order's button."""
+        """ "Cancel" from the list: the native wizard, which, like the order's
+        button, asks to unlock a confirmed order first."""
         return (
             self.env["sale.mass.cancel.orders"]
             .create({"sale_order_ids": [Command.set(order.ids)]})
@@ -52,15 +52,17 @@ class TestOrderCancel(TestSaleCommon):
         )
 
     def test_invoiced_order_is_cancelled_after_its_credit_note(self):
-        """With its invoice posted, the order is not cancelled from the list, nor
-        from the order once a Sales administrator unlocks it; with the credit note
+        """With its invoice posted, the order is not cancelled, from the list nor
+        from the order, once a Sales administrator unlocks it; with the credit note
         of the whole invoice, nothing is left invoiced and it is cancelled."""
         order = self._confirmed_order()
         invoice = order._create_invoices()
         invoice.action_post()
-        with self.assertRaisesRegex(UserError, "delivered or invoiced"):
+        with self.assertRaisesRegex(UserError, "locked order"):
             self._mass_cancel(order)
         order.action_unlock()
+        with self.assertRaisesRegex(UserError, "delivered or invoiced"):
+            self._mass_cancel(order)
         with self.assertRaisesRegex(UserError, "delivered or invoiced"):
             order.action_cancel()
         self.assertEqual(order.state, "sale")
@@ -79,6 +81,7 @@ class TestOrderCancel(TestSaleCommon):
         the list, and Odoo cancels the invoice with it."""
         order = self._confirmed_order()
         invoice = order._create_invoices()
+        order.action_unlock()
         self._mass_cancel(order)
         self.assertEqual(order.state, "cancel")
         self.assertEqual(invoice.state, "cancel")
@@ -98,6 +101,7 @@ class TestOrderCancel(TestSaleCommon):
         )
         self.assertTrue(down_payment)
         self.assertFalse(down_payment.product_uom_id)
+        order.action_unlock()
         with self.assertRaisesRegex(UserError, "delivered or invoiced"):
             self._mass_cancel(order)
         self.assertEqual(order.state, "sale")
