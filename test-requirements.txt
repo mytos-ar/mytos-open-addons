@@ -1,2 +1,2 @@
-odoo-addon-base_exception @ git+https://github.com/OCA/server-tools.git@cf187a492a9666a9e16c65613338923e38c47b3e#subdirectory=base_exception
-odoo-addon-sale_exception @ git+https://github.com/OCA/sale-workflow.git@a1d420ae0b312026be4054f5c715b694a6a189c7#subdirectory=sale_exception
+odoo-addon-base_exception @ git+https://github.com/OCA/server-tools.git@b150947f95d03247fde22818ed7e7c5ce764787f#subdirectory=base_exception
+odoo-addon-sale_exception @ git+https://github.com/OCA/sale-workflow.git@a61f567d265be06dd69279e82417d5805e93a3d5#subdirectory=sale_exception
