@@ -4,6 +4,7 @@ from markupsafe import Markup
 
 from odoo import fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.http import request
 from odoo.tools import float_is_zero
 from odoo.tools.misc import format_date, formatLang
 
@@ -241,6 +242,19 @@ class SaleOrder(models.Model):
             and self.filtered_domain(rule._get_domain())
         ]
         return [text for text in texts if text] + filters
+
+    def _discard_tracking(self):
+        """No web request environment, no catalog update. When the confirmation was
+        rolled back after writing the order (the community engine could not store
+        the exceptions on its own), the engine stores them again once rolled back; in
+        a web request that happens while Odoo closes the cursor of the request, after
+        unsetting its environment, and the native check of a catalog update failed
+        reading it: the rule was lost and the exceptions popup showed none. To be
+        removed when Odoo checks the environment here, or the engine writes outside
+        of the request."""
+        if request and request.env is None:
+            return False
+        return super()._discard_tracking()
 
     def _bl_confirms_without_brakes(self):
         """The portal and automated processes (a system process) are not stopped: the

@@ -2,9 +2,17 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from datetime import timedelta
 
-from odoo import Command, fields
+from odoo import Command, fields, http
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
+
+
+class ClosingWebRequest:
+    """A web request of Odoo while it closes its cursor: still bound, with its
+    environment already unset."""
+
+    env = None
+
 
 RULES = (
     "exception_rule_payment_term",
@@ -260,6 +268,17 @@ class TestSaleException(TransactionCase):
         self.assertEqual(order.state, "sale")
         self.assertFalse(order.exception_ids)
         self.assertEqual(order.activity_ids.user_id, self.salesman)
+
+    def test_tracking_once_the_web_request_unset_its_environment(self):
+        """The exceptions stored again after a rolled back confirmation, while Odoo
+        closes the cursor of the web request (its environment already unset): the
+        tracking of the draft order reads no environment and does not fail."""
+        order = self._order(carrier=self.zone)
+        token = http.request_var.set(ClosingWebRequest())
+        try:
+            self.assertFalse(order._discard_tracking())
+        finally:
+            http.request_var.reset(token)
 
     def test_filter_rule_of_the_customer(self):
         """A rule with a filter, like the ones each company creates: it stops the
