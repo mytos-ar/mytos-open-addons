@@ -56,13 +56,13 @@ repos:
       # update the NOT INSTALLABLE ADDONS section above
       - id: oca-update-pre-commit-excluded-addons
       - id: oca-fix-manifest-website
-        args: ["https://github.com/baselogica-ar/baselogica-open-addons"]
+        args: ["https://github.com/mytos-ar/mytos-open-addons"]
       - id: oca-gen-addon-readme
         args:
           - --addons-dir=.
           - --branch=20.0
-          - --org-name=baselogica-ar
-          - --repo-name=baselogica-open-addons
+          - --org-name=mytos-ar
+          - --repo-name=mytos-open-addons
           - --if-source-changed
           - --keep-source-digest
           - --convert-fragments-to-markdown

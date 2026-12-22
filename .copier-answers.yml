@@ -15,14 +15,14 @@ include_wkhtmltopdf: false
 odoo_test_flavor: Odoo
 odoo_version: 20.0
 org_name: MYTOS
-org_slug: baselogica-ar
+org_slug: mytos-ar
 postgres_image: ''
 rebel_module_groups: []
 repo_description: Odoo modules by MYTOS that extend open modules of the Odoo
     community.
-repo_name: baselogica-open-addons
-repo_slug: baselogica-open-addons
-repo_website: https://github.com/baselogica-ar/baselogica-open-addons
+repo_name: mytos-open-addons
+repo_slug: mytos-open-addons
+repo_website: https://github.com/mytos-ar/mytos-open-addons
 use_pyproject_toml: true
 use_ruff: true
 

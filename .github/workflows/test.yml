@@ -65,7 +65,7 @@ jobs:
         # account_interests, a module of the Odoo community, is not published as a
         # package, so this CI cannot install it: the addons that extend it are tested
         # with it installed, in the ci-local status of each commit
-        run: rm -r account_interests_fiscal_position_bl
+        run: rm -r account_interests_fiscal_position_myt
       - name: Install addons and dependencies
         run: oca_install_addons
       - name: Check licenses
@@ -85,4 +85,4 @@ jobs:
           if-no-files-found: ignore
       - name: Update .pot files
         run: oca_export_and_push_pot https://x-access-token:${{ secrets.GIT_PUSH_TOKEN }}@github.com/${{ github.repository }}
-        if: ${{ matrix.makepot == 'true' && github.event_name == 'push' && github.repository_owner == 'baselogica-ar' }}
+        if: ${{ matrix.makepot == 'true' && github.event_name == 'push' && github.repository_owner == 'mytos-ar' }}
