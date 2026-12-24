@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0+e-20261203\n"
+"Project-Id-Version: Odoo Server 20.0+e-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 15:51+0000\n"
-"PO-Revision-Date: 2026-12-18 15:51+0000\n"
+"POT-Creation-Date: 2026-12-24 03:11+0000\n"
+"PO-Revision-Date: 2026-12-24 03:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -225,6 +225,7 @@ msgstr "Entrega sin calle o ciudad"
 #: model:ir.model.fields,field_description:sale_exception_order_restrictions_myt.field_exception_rule__display_name
 #: model:ir.model.fields,field_description:sale_exception_order_restrictions_myt.field_res_partner__display_name
 #: model:ir.model.fields,field_description:sale_exception_order_restrictions_myt.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_exception_order_restrictions_myt.field_sale_order_line__display_name
 msgid "Display Name"
 msgstr "Nombre en pantalla"
 
@@ -281,6 +282,7 @@ msgstr "Mercadería sin método de entrega"
 #: model:ir.model.fields,field_description:sale_exception_order_restrictions_myt.field_exception_rule__id
 #: model:ir.model.fields,field_description:sale_exception_order_restrictions_myt.field_res_partner__id
 #: model:ir.model.fields,field_description:sale_exception_order_restrictions_myt.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_exception_order_restrictions_myt.field_sale_order_line__id
 msgid "ID"
 msgstr ""
 
@@ -345,6 +347,11 @@ msgstr "Restricciones del pedido con las excepciones de venta"
 #: model:ir.model,name:sale_exception_order_restrictions_myt.model_sale_order
 msgid "Sales Order"
 msgstr "Orden de venta"
+
+#. module: sale_exception_order_restrictions_myt
+#: model:ir.model,name:sale_exception_order_restrictions_myt.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de la orden de venta"
 
 #. module: sale_exception_order_restrictions_myt
 #: model:ir.module.module,summary:base.module_sale_exception_order_restrictions_myt
@@ -435,6 +442,24 @@ msgstr ""
 "de hoy: tocá \"Actualizar precios\" para traer los precios de hoy y un "
 "vencimiento nuevo. Si al cliente se le mantienen los precios cotizados, un "
 "administrador de Ventas ignora las excepciones."
+
+#. module: sale_exception_order_restrictions_myt
+#. odoo-python
+#: code:addons/sale_exception_order_restrictions_myt/models/sale_order.py:0
+msgid ""
+"This order is created and confirmed in one step, and these exceptions stop it:\n"
+"\n"
+"%(exceptions)s\n"
+"\n"
+"Fix them and confirm again, or create the order in the Sales app and confirm it there."
+msgstr ""
+"Esta orden se crea y se confirma en un solo paso, y la frenan estas "
+"excepciones:\n"
+"\n"
+"%(exceptions)s\n"
+"\n"
+"Corregilas y volvé a confirmar, o creá la orden en la aplicación Ventas y "
+"confirmala ahí."
 
 #. module: sale_exception_order_restrictions_myt
 #: model_terms:ir.ui.view,arch_db:sale_exception_order_restrictions_myt.view_order_form

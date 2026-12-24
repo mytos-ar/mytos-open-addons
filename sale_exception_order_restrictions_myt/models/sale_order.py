@@ -8,6 +8,8 @@ from odoo.http import request
 from odoo.tools import float_is_zero
 from odoo.tools.misc import format_date, formatLang
 
+from odoo.addons.base_exception.exceptions import BaseExceptionError
+
 
 class SaleOrder(models.Model):
     """The restrictions of the order at confirmation, as rules of the community
@@ -262,10 +264,45 @@ class SaleOrder(models.Model):
         reviews the difference."""
         return self.env.user.share or self.env.is_superuser()
 
+    def _myt_created_now(self):
+        """The orders this same transaction creates: another connection does not see
+        them yet. Odoo stamps a record with the time of the transaction that creates
+        it."""
+        now = self.env.cr.now()
+        return self.filtered(lambda order: order.create_date == now)
+
+    def _exception_use_current_cursor(self):
+        """The engine reads and stores the exceptions through another connection, so
+        that they outlive the confirmation they stop. An order created and confirmed in
+        one step, like the one Odoo creates from a task, is not there yet, and the
+        engine failed with "Record does not exist": it uses the connection of the
+        order. To be removed when ``base_exception`` does it."""
+        return bool(self._myt_created_now()) or super()._exception_use_current_cursor()
+
     def detect_exceptions(self):
         if self._myt_confirms_without_brakes():
             return []
-        return super().detect_exceptions()
+        try:
+            return super().detect_exceptions()
+        except BaseExceptionError as error:
+            if not self._myt_created_now():
+                raise
+            # The engine shows what stops an order in a popup over the stored order.
+            # This one is not created: its screen would say nothing.
+            exceptions = "\n".join(
+                f"- {rule.name}: {rule.description}"
+                if rule.description
+                else f"- {rule.name}"
+                for rule in self.exception_ids
+            )
+            raise UserError(
+                self.env._(
+                    "This order is created and confirmed in one step, and these "
+                    "exceptions stop it:\n\n%(exceptions)s\n\nFix them and confirm "
+                    "again, or create the order in the Sales app and confirm it there.",
+                    exceptions=exceptions,
+                )
+            ) from error
 
     def _myt_exception_payment_term(self):
         return self.filtered(lambda order: order._myt_payment_term_difference())

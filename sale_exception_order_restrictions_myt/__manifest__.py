@@ -3,7 +3,7 @@
 {
     "name": "Sale Exception Order Restrictions",
     "summary": "Sales order restrictions as sale exception rules",
-    "version": "20.0.1.5.3",
+    "version": "20.0.1.5.4",
     "category": "Sales/Sales",
     "author": "MYTOS",
     "website": "https://github.com/mytos-ar/mytos-open-addons",
