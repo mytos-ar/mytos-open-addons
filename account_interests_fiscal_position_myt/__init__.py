@@ -1,4 +1,4 @@
-# Copyright 2026 Base Lógica (baselogica.com)
+# Copyright 2026 MYTOS (mytos.ar)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """What it changes of the interests module of the Odoo community (account_interests):
 the fiscal position and the taxes of the interest note, and what the customer reads on

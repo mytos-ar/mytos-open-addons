@@ -30,4 +30,4 @@ This repository and every module in it are licensed under [AGPL-3.0](LICENSE), a
 modules they extend.
 
 ----
-[MYTOS](https://baselogica.com) implements and hosts Odoo Enterprise, grateful to share these modules with the Odoo community.
+[MYTOS](https://mytos.ar) implements and hosts Odoo Enterprise, grateful to share these modules with the Odoo community.

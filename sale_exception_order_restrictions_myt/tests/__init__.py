@@ -1,4 +1,4 @@
-# Copyright 2026 Base Lógica (baselogica.com)
+# Copyright 2026 MYTOS (mytos.ar)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from . import test_credit_limit
 from . import test_new_order_confirm

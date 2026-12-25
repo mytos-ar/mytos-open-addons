@@ -76,7 +76,7 @@ Authors
 Contributors
 ------------
 
-- `MYTOS <https://baselogica.com>`__
+- `MYTOS <https://mytos.ar>`__
 
 Maintainers
 -----------

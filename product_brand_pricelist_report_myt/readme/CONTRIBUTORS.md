@@ -1,1 +1,1 @@
-- [MYTOS](https://baselogica.com)
+- [MYTOS](https://mytos.ar)
